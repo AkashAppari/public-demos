@@ -4,75 +4,148 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<title>akash-dash · sample demo</title>
+<title>akash-dash · sample home</title>
 <link rel="icon" href="data:,">
+<meta name="description" content="akash-dash — a personal project dashboard. Sample homepage demo; all figures are sample data.">
 <link rel="stylesheet" href="app.css">
-<script>window.__SAMPLE__ = {"catalog": {"groups": [{"id": "services", "label": "Running now"}, {"id": "artifacts", "label": "Open in a tab"}, {"id": "tools", "label": "Local tools"}, {"id": "clients", "label": "Client work"}, {"id": "archive", "label": "Archive"}], "projects": [{"id": "threadlab-site", "name": "Thread Lab OC", "one_line": "Marketing site and lead plumbing for the embroidery shop: one page, nine sections, quote form worker.", "group": "services", "tags": ["work", "client-site"], "links": [{"label": "Live", "url": "https://threadlab.tecmeout.app"}], "last": "2026-12-14"}, {"id": "storefront", "name": "TecMeOut Storefront", "one_line": "Dependency-free single-file storefront replacing the TD SYNNEX MyShop white-label at tecthisout.com.", "group": "services", "tags": ["work", "prototype"], "links": [], "last": "2026-11-21"}, {"id": "t3", "name": "T3 Code", "one_line": "The agent control surface I dispatch every coding job through \u2014 threads, worktrees, live runs.", "group": "services", "tags": ["infra"], "links": [], "last": null}, {"id": "t3bar", "name": "t3bar", "one_line": "macOS menu bar and Touch Bar board for Claude quota, DeepSeek credit, Antigravity and live T3 runs.", "group": "services", "tags": ["infra", "mac"], "links": [{"label": "Demo", "url": "/t3bar/"}], "last": "2026-12-14"}, {"id": "sudoku", "name": "Sudoku", "one_line": "Plain-ES-modules Sudoku PWA, no build step, served as Cloudflare Workers static assets.", "group": "artifacts", "tags": ["app", "game"], "links": [{"label": "Live", "url": "https://sudoku.tecmeout.app"}], "last": "2026-12-14"}, {"id": "ai-wrapped", "name": "AI Wrapped", "one_line": "Spotify-Wrapped for my AI usage: tokens, providers, projects, streaks and cost as one animated page.", "group": "artifacts", "tags": ["meta", "data"], "links": [{"label": "Demo", "url": "/ai-wrapped/"}], "last": "2026-12-14"}, {"id": "ccna-cheatsheets", "name": "CCNA Cheat Sheets", "one_line": "44 one-page A4 infographic sheets, one per CCNA 200-301 topic, in Jeremy's IT Lab order.", "group": "artifacts", "tags": ["study", "pdf"], "links": [], "last": "2026-11-21"}, {"id": "erate-scout", "name": "E-Rate Scout", "one_line": "Public, no-login browser of USAC's Form 470 postings and Form 471 funding commitments.", "group": "artifacts", "tags": ["work", "erate"], "links": [], "last": "2026-12-14"}, {"id": "btlab", "name": "btlab", "one_line": "Local TradingView-style backtester for CME index futures: drop in OHLCV, switch timeframes, full trade list.", "group": "tools", "tags": ["trading"], "links": [], "last": "2026-12-15"}, {"id": "tradedesk", "name": "tradedesk", "one_line": "Phase 1 of a small equities system: hash-chained decision ledger and a deterministic paper broker.", "group": "tools", "tags": ["trading"], "links": [], "last": "2026-12-14"}, {"id": "financialjuice", "name": "FinancialJuice Wire", "one_line": "Newswire puller that dedupes into SQLite and posts only genuinely new headlines via cron, every minute.", "group": "tools", "tags": ["news", "cron"], "links": [], "last": "2026-12-14"}, {"id": "govee", "name": "Govee Lights", "one_line": "CLI, sunrise/sunset schedule, watchdog and a local webhook for the H6008 bulbs over cloud or BLE.", "group": "tools", "tags": ["home", "iot"], "links": [], "last": "2026-12-14"}, {"id": "tv-vibehack", "name": "TV Vibe Hack", "one_line": "Debloats any Android TV over ADB and drops a clean tvOS-style launcher on it.", "group": "tools", "tags": ["android-tv"], "links": [], "last": "2026-11-13"}, {"id": "vencord-voice-panel", "name": "Voice Channel Panel", "one_line": "Vencord plugin showing who is in my voice channel right now, plus a join/leave log.", "group": "tools", "tags": ["discord", "plugin"], "links": [], "last": "2026-12-14"}, {"id": "spotifast", "name": "Spotifast Fullscreen", "one_line": "Makes the Spotifast window cover the screen, taskbar included, and restores it exactly on toggle.", "group": "tools", "tags": ["windows"], "links": [], "last": "2026-11-21"}, {"id": "myride", "name": "MyRide", "one_line": "Planning workspace for a USVI taxi ride-hailing platform: rider app, driver app, dispatch, admin.", "group": "clients", "tags": ["client", "proposal"], "links": [], "last": "2026-11-21"}, {"id": "akash-dash", "name": "akash-dash", "one_line": "This page: every project I've built, what it is, and the link that opens it.", "group": "services", "tags": ["meta", "dashboard"], "links": [{"label": "Demo", "url": "/akash-dash/"}], "last": "2026-12-14"}]}};</script>
-<script>
-(function () {
-  var S = window.__SAMPLE__;
-  var now = Math.round(Date.now() / 1000);
-  var status = { probed_at: now, results: {} };
-  var linkcheck = { checked_at: now, age_s: 0, results: {}, broken: [], stale: false };
-  try { Object.defineProperty(document, "hidden", { configurable: true, get: function () { return false; } }); } catch (e) {}
-  window.fetch = function (url, opts) {
-    var u = String(url);
-    var body = null;
-    var t = Math.round(Date.now() / 1000);
-    if (u.indexOf("/api/projects") === 0) body = S.catalog;
-    else if (u.indexOf("/api/status") === 0) body = { probed_at: t, results: {} };
-    else if (u.indexOf("/api/linkcheck") === 0) body = { checked_at: t, age_s: 0, results: {}, broken: [], stale: false };
-    if (body === null) return Promise.reject(new Error("offline demo"));
-    return Promise.resolve(new Response(JSON.stringify(body), { status: 200, headers: { "Content-Type": "application/json" } }));
-  };
-})();
-</script>
-<script src="shared.js" defer></script>
-<script src="projects.js" defer></script>
 </head>
 <body>
 <header class="tabbar">
-  <a class="brand" href="https://demos.akashappari.workers.dev/">akash-dash</a>
-  
-  <span id="sys" class="sys" role="status" title="from /api/status"><span class="dot6"></span><span>checking</span></span>
+  <span class="brand" aria-label="akash-dash">akash-dash</span>
+  <nav class="tabs" aria-label="Pages">
+    <span class="tab" aria-current="page">Home</span>
+    <span class="tab" aria-disabled="true">Projects</span>
+    <span class="tab" aria-disabled="true">Wiki</span>
+    <span class="tab" aria-disabled="true">Server</span>
+    <span class="tab" aria-disabled="true">Lights</span>
+    <span class="tab" aria-disabled="true">Links</span>
+  </nav>
+  <span id="sys" class="sys" role="status" title="sample data"><span class="dot6 ok"></span><span>nominal</span></span>
 </header>
 
-<div style="margin:10px auto 0;max-width:1080px;padding:8px 14px;border:1px solid rgba(255,255,255,.12);border-radius:10px;font:500 12px/1.4 Inter,system-ui,sans-serif;color:#c9c9cf;text-align:center">Sample catalog — project names are real, links and probes are stripped for this public demo.</div>
-<div class="searchbar">
-  <label class="search">
-    <span class="sr-only">Search projects</span>
-    <input id="q" type="search" placeholder="Search projects…" autocomplete="off" spellcheck="false">
-    <kbd aria-hidden="true">/</kbd>
-  </label>
-  <span id="count" class="count" aria-live="polite">loading…</span>
-</div>
+<section class="home" aria-label="Today">
+  <div class="clocks">
+    <article class="clock" data-zone="Europe/Lisbon" data-label="Lisbon">
+      <div class="clock-top">
+        <div>
+          <h2 class="clock-label">Lisbon <span class="caps clock-zone">· UTC+0</span></h2>
+          <div class="clock-date">sample date</div>
+        </div>
+        <div class="clock-time"><span class="clock-hm">--:--</span><span class="clock-s">:--</span></div>
+      </div>
+      <div class="clock-wx"><span class="wx-temp">16°</span><span class="wx-hl">H 18° · L 11°</span><span class="wx-cond">Clear</span></div>
+      <div class="sun">
+        <div class="sunbar" role="img" aria-label="63% daylight"><span class="sunbar-fill" style="width: 63.3%;"></span><span class="sunbar-now" style="left: 63.3%;"></span></div>
+        <div class="sun-ends caps"><span class="sun-rise">sunrise 7:45 am</span><span class="sun-pct">63% daylight</span><span class="sun-set">sunset 5:20 pm</span></div>
+      </div>
+    </article>
+    <article class="clock" data-zone="Asia/Singapore" data-label="Singapore">
+      <div class="clock-top">
+        <div>
+          <h2 class="clock-label">Singapore <span class="caps clock-zone">· UTC+8</span></h2>
+          <div class="clock-date">sample date</div>
+        </div>
+        <div class="clock-time"><span class="clock-hm">--:--</span><span class="clock-s">:--</span></div>
+      </div>
+      <div class="clock-wx"><span class="wx-temp">29°</span><span class="wx-hl">H 31° · L 25°</span><span class="wx-cond">Partly cloudy</span></div>
+      <div class="sun">
+        <div class="sunbar" role="img" aria-label="52% daylight"><span class="sunbar-fill" style="width: 52%;"></span><span class="sunbar-now" style="left: 52%;"></span></div>
+        <div class="sun-ends caps"><span class="sun-rise">sunrise 6:58 am</span><span class="sun-pct">52% daylight</span><span class="sun-set">sunset 6:58 pm</span></div>
+      </div>
+    </article>
+  </div>
 
-<div class="layout">
-  <nav class="rail" aria-label="Groups and tags">
-    <ul id="groups" class="groups"></ul>
-    <details class="tagbox">
-      <summary id="tags-label">Tags</summary>
-      <div id="tags" class="tags" aria-label="Filter by tag"></div>
-    </details>
+  <div id="quota" class="quota">
+    <section class="qpanel live">
+      <div class="qhead"><h2 class="caps">Claude</h2><span class="qvalue">72% left</span></div>
+      <div class="meter"><span class="meter-fill" style="width: 72%;"></span></div>
+      <div class="qfoot"><span class="qsub">resets 05:30</span><span class="qnum">week 61% left</span></div>
+    </section>
+    <section class="qpanel codex">
+      <div class="qhead"><h2 class="caps">Codex</h2><span class="qvalue">60% left</span></div>
+      <div class="meter"><span class="meter-fill" style="width: 60%;"></span></div>
+      <div class="qfoot"><span class="qsub">resets 05:30</span><span class="qnum">week 22% left</span></div>
+    </section>
+    <section class="qpanel credit">
+      <div class="qhead"><h2 class="caps">DeepSeek credit</h2><span class="qvalue">$12.40</span></div>
+      <div class="meter"><span class="meter-fill" style="width: 18.4%;"></span></div>
+      <div class="qfoot"><span class="qsub">$1.35 spent today</span><span class="qnum">USD</span></div>
+    </section>
+  </div>
+  <p id="quota-agents" class="quota-note caps">0 agents running</p>
+
+  <div class="visualiser">
+    <h2 class="caps"><span class="jump-chip" id="visualiser-label">ai-visualizer</span></h2>
+    <span id="visualiser-state" aria-live="polite">stopped</span>
+    <button class="btn" type="button" id="visualiser-action" aria-labelledby="visualiser-action visualiser-label visualiser-state" disabled>Start</button>
+  </div>
+
+  <nav class="jump" aria-label="Jump">
+    <span class="caps">JUMP</span>
+    <span class="jump-chip"><span class="dot6 ok"></span><span>Whiteboard</span></span>
+    <span class="jump-chip"><span class="dot6 ok"></span><span>ai-visualizer</span></span>
+    <span class="jump-chip"><span class="dot6 hollow"></span><span>VNC browser</span></span>
   </nav>
-  <main id="main" class="main">
-    <p id="empty" class="empty" hidden></p>
-    <div id="sections"></div>
-  </main>
-</div>
 
-<footer class="foot">
-  <span id="f-indexed">– indexed</span>
-  <span class="sep" aria-hidden="true">·</span>
-  <span id="f-missing" title="sample data">sample catalog</span>
-  <span class="sep" aria-hidden="true">·</span>
-  <span id="f-probed">not probed yet</span>
-  <span class="sep" aria-hidden="true">·</span>
-  <button id="f-links" class="foot-btn" type="button" aria-pressed="false"><span class="dot6"></span><span>checking links…</span></button>
-  <span class="sep" aria-hidden="true">·</span>
-  <span>sample catalog — no live probes</span>
-</footer>
+  <div id="lanes" class="lanes">
+    <section class="lane">
+      <div class="panel-head"><h2 class="caps">AI</h2><span class="caps">04</span></div>
+      <span class="news-item"><span class="news-title">Sample headline — a new model release adds longer context</span><span class="news-meta">Sample feed · 2h</span></span>
+      <span class="news-item"><span class="news-title">Sample headline — benchmark roundup for coding agents</span><span class="news-meta">Sample feed · 4h</span></span>
+      <span class="news-item"><span class="news-title">Sample headline — open-weight model ships with a new licence</span><span class="news-meta">Sample feed · 6h</span></span>
+      <span class="news-item"><span class="news-title">Sample headline — tooling notes on local inference</span><span class="news-meta">Sample feed · 8h</span></span>
+    </section>
+    <section class="lane">
+      <div class="panel-head"><h2 class="caps">Homelab</h2><span class="caps">04</span></div>
+      <span class="news-item"><span class="news-title">Sample headline — low-power server build notes</span><span class="news-meta">Sample feed · 3h</span></span>
+      <span class="news-item"><span class="news-title">Sample headline — SSD review roundup</span><span class="news-meta">Sample feed · 5h</span></span>
+      <span class="news-item"><span class="news-title">Sample headline — self-hosted app update</span><span class="news-meta">Sample feed · 7h</span></span>
+      <span class="news-item"><span class="news-title">Sample headline — backup tooling changelog</span><span class="news-meta">Sample feed · 9h</span></span>
+    </section>
+  </div>
 
-<template id="icon-repo"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="4.5" cy="3.5" r="1.6"/><circle cx="4.5" cy="12.5" r="1.6"/><circle cx="11.5" cy="5.5" r="1.6"/><path d="M4.5 5.1v5.8M11.5 7.1c0 2.6-7 1.9-7 3.8"/></svg></template>
+  <div class="recent">
+    <div class="panel-head"><h2 class="caps">Recent work</h2><span id="recent-sum" class="caps">sample of 4 · 2 repos · 7d</span></div>
+    <ol id="recent" class="recent-list">
+      <li class="commit-group">
+        <div class="group-head"><span class="group-name">Project 01</span><span class="group-count"> · 2 commits</span></div>
+        <ul class="group-commits">
+          <li class="commit"><span class="commit-line">Sample commit — refine the layout and tighten spacing</span><time class="commit-date" datetime="2026-12-17">Dec 17</time></li>
+          <li class="commit"><span class="commit-line">Sample commit — add tests and update docs</span><time class="commit-date" datetime="2026-12-16">Dec 16</time></li>
+        </ul>
+      </li>
+      <li class="commit-group">
+        <div class="group-head"><span class="group-name">Project 02</span><span class="group-count"> · 2 commits</span></div>
+        <ul class="group-commits">
+          <li class="commit"><span class="commit-line">Sample commit — wire up the data source</span><time class="commit-date" datetime="2026-12-17">Dec 17</time></li>
+          <li class="commit"><span class="commit-line">Sample commit — handle empty states</span><time class="commit-date" datetime="2026-12-15">Dec 15</time></li>
+        </ul>
+      </li>
+    </ol>
+  </div>
+
+  <p class="proj-line"><span id="proj-line">12 projects · <span>6 live</span> →</span></p>
+  <p class="quota-note caps" style="margin-top:26px">Sample data · demo homepage · Akash Appari</p>
+</section>
+
+<script>
+(function () {
+  var clocks = [].slice.call(document.querySelectorAll('.clock'));
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function tick() {
+    var now = new Date();
+    clocks.forEach(function (c) {
+      var zone = c.getAttribute('data-zone');
+      var parts = {};
+      new Intl.DateTimeFormat('en-GB', { timeZone: zone, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).formatToParts(now).forEach(function (p) { parts[p.type] = p.value; });
+      c.querySelector('.clock-hm').textContent = parts.hour + ':' + parts.minute;
+      c.querySelector('.clock-s').textContent = ':' + parts.second;
+      c.querySelector('.clock-date').textContent = new Intl.DateTimeFormat('en-GB', { timeZone: zone, weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }).format(now);
+    });
+  }
+  tick();
+  setInterval(tick, 1000);
+})();
+</script>
 </body>
 </html>
