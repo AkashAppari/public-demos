@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>akash-dash · sample demo</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="app.css">
+<script>window.__SAMPLE__ = {"catalog": {"groups": [{"id": "services", "label": "Running now"}, {"id": "artifacts", "label": "Open in a tab"}, {"id": "tools", "label": "Local tools"}, {"id": "clients", "label": "Client work"}, {"id": "archive", "label": "Archive"}], "projects": [{"id": "threadlab-site", "name": "Thread Lab OC", "one_line": "Marketing site and lead plumbing for the embroidery shop: one page, nine sections, quote form worker.", "group": "services", "tags": ["work", "client-site"], "links": [{"label": "Live", "url": "https://threadlab.tecmeout.app"}], "last": "2026-12-14"}, {"id": "storefront", "name": "TecMeOut Storefront", "one_line": "Dependency-free single-file storefront replacing the TD SYNNEX MyShop white-label at tecthisout.com.", "group": "services", "tags": ["work", "prototype"], "links": [], "last": "2026-11-21"}, {"id": "t3", "name": "T3 Code", "one_line": "The agent control surface I dispatch every coding job through \u2014 threads, worktrees, live runs.", "group": "services", "tags": ["infra"], "links": [], "last": null}, {"id": "t3bar", "name": "t3bar", "one_line": "macOS menu bar and Touch Bar board for Claude quota, DeepSeek credit, Antigravity and live T3 runs.", "group": "services", "tags": ["infra", "mac"], "links": [{"label": "Demo", "url": "/t3bar/"}], "last": "2026-12-14"}, {"id": "sudoku", "name": "Sudoku", "one_line": "Plain-ES-modules Sudoku PWA, no build step, served as Cloudflare Workers static assets.", "group": "artifacts", "tags": ["app", "game"], "links": [{"label": "Live", "url": "https://sudoku.tecmeout.app"}], "last": "2026-12-14"}, {"id": "ai-wrapped", "name": "AI Wrapped", "one_line": "Spotify-Wrapped for my AI usage: tokens, providers, projects, streaks and cost as one animated page.", "group": "artifacts", "tags": ["meta", "data"], "links": [{"label": "Demo", "url": "/ai-wrapped/"}], "last": "2026-12-14"}, {"id": "ccna-cheatsheets", "name": "CCNA Cheat Sheets", "one_line": "44 one-page A4 infographic sheets, one per CCNA 200-301 topic, in Jeremy's IT Lab order.", "group": "artifacts", "tags": ["study", "pdf"], "links": [], "last": "2026-11-21"}, {"id": "erate-scout", "name": "E-Rate Scout", "one_line": "Public, no-login browser of USAC's Form 470 postings and Form 471 funding commitments.", "group": "artifacts", "tags": ["work", "erate"], "links": [], "last": "2026-12-14"}, {"id": "btlab", "name": "btlab", "one_line": "Local TradingView-style backtester for CME index futures: drop in OHLCV, switch timeframes, full trade list.", "group": "tools", "tags": ["trading"], "links": [], "last": "2026-12-15"}, {"id": "tradedesk", "name": "tradedesk", "one_line": "Phase 1 of a small equities system: hash-chained decision ledger and a deterministic paper broker.", "group": "tools", "tags": ["trading"], "links": [], "last": "2026-12-14"}, {"id": "financialjuice", "name": "FinancialJuice Wire", "one_line": "Newswire puller that dedupes into SQLite and posts only genuinely new headlines via cron, every minute.", "group": "tools", "tags": ["news", "cron"], "links": [], "last": "2026-12-14"}, {"id": "govee", "name": "Govee Lights", "one_line": "CLI, sunrise/sunset schedule, watchdog and a local webhook for the H6008 bulbs over cloud or BLE.", "group": "tools", "tags": ["home", "iot"], "links": [], "last": "2026-12-14"}, {"id": "tv-vibehack", "name": "TV Vibe Hack", "one_line": "Debloats any Android TV over ADB and drops a clean tvOS-style launcher on it.", "group": "tools", "tags": ["android-tv"], "links": [], "last": "2026-11-13"}, {"id": "vencord-voice-panel", "name": "Voice Channel Panel", "one_line": "Vencord plugin showing who is in my voice channel right now, plus a join/leave log.", "group": "tools", "tags": ["discord", "plugin"], "links": [], "last": "2026-12-14"}, {"id": "spotifast", "name": "Spotifast Fullscreen", "one_line": "Makes the Spotifast window cover the screen, taskbar included, and restores it exactly on toggle.", "group": "tools", "tags": ["windows"], "links": [], "last": "2026-11-21"}, {"id": "myride", "name": "MyRide", "one_line": "Planning workspace for a USVI taxi ride-hailing platform: rider app, driver app, dispatch, admin.", "group": "clients", "tags": ["client", "proposal"], "links": [], "last": "2026-11-21"}, {"id": "akash-dash", "name": "akash-dash", "one_line": "This page: every project I've built, what it is, and the link that opens it.", "group": "services", "tags": ["meta", "dashboard"], "links": [{"label": "Demo", "url": "/akash-dash/"}], "last": "2026-12-14"}]}};</script>
+<script>
+(function () {
+  var S = window.__SAMPLE__;
+  var now = Math.round(Date.now() / 1000);
+  var status = { probed_at: now, results: {} };
+  var linkcheck = { checked_at: now, age_s: 0, results: {}, broken: [], stale: false };
+  try { Object.defineProperty(document, "hidden", { configurable: true, get: function () { return false; } }); } catch (e) {}
+  window.fetch = function (url, opts) {
+    var u = String(url);
+    var body = null;
+    var t = Math.round(Date.now() / 1000);
+    if (u.indexOf("/api/projects") === 0) body = S.catalog;
+    else if (u.indexOf("/api/status") === 0) body = { probed_at: t, results: {} };
+    else if (u.indexOf("/api/linkcheck") === 0) body = { checked_at: t, age_s: 0, results: {}, broken: [], stale: false };
+    if (body === null) return Promise.reject(new Error("offline demo"));
+    return Promise.resolve(new Response(JSON.stringify(body), { status: 200, headers: { "Content-Type": "application/json" } }));
+  };
+})();
+</script>
+<script src="shared.js" defer></script>
+<script src="projects.js" defer></script>
+</head>
+<body>
+<header class="tabbar">
+  <a class="brand" href="https://demos.akashappari.workers.dev/">akash-dash</a>
+  
+  <span id="sys" class="sys" role="status" title="from /api/status"><span class="dot6"></span><span>checking</span></span>
+</header>
+
+<div style="margin:10px auto 0;max-width:1080px;padding:8px 14px;border:1px solid rgba(255,255,255,.12);border-radius:10px;font:500 12px/1.4 Inter,system-ui,sans-serif;color:#c9c9cf;text-align:center">Sample catalog — project names are real, links and probes are stripped for this public demo.</div>
+<div class="searchbar">
+  <label class="search">
+    <span class="sr-only">Search projects</span>
+    <input id="q" type="search" placeholder="Search projects…" autocomplete="off" spellcheck="false">
+    <kbd aria-hidden="true">/</kbd>
+  </label>
+  <span id="count" class="count" aria-live="polite">loading…</span>
+</div>
+
+<div class="layout">
+  <nav class="rail" aria-label="Groups and tags">
+    <ul id="groups" class="groups"></ul>
+    <details class="tagbox">
+      <summary id="tags-label">Tags</summary>
+      <div id="tags" class="tags" aria-label="Filter by tag"></div>
+    </details>
+  </nav>
+  <main id="main" class="main">
+    <p id="empty" class="empty" hidden></p>
+    <div id="sections"></div>
+  </main>
+</div>
+
+<footer class="foot">
+  <span id="f-indexed">– indexed</span>
+  <span class="sep" aria-hidden="true">·</span>
+  <span id="f-missing" title="sample data">sample catalog</span>
+  <span class="sep" aria-hidden="true">·</span>
+  <span id="f-probed">not probed yet</span>
+  <span class="sep" aria-hidden="true">·</span>
+  <button id="f-links" class="foot-btn" type="button" aria-pressed="false"><span class="dot6"></span><span>checking links…</span></button>
+  <span class="sep" aria-hidden="true">·</span>
+  <span>sample catalog — no live probes</span>
+</footer>
+
+<template id="icon-repo"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="4.5" cy="3.5" r="1.6"/><circle cx="4.5" cy="12.5" r="1.6"/><circle cx="11.5" cy="5.5" r="1.6"/><path d="M4.5 5.1v5.8M11.5 7.1c0 2.6-7 1.9-7 3.8"/></svg></template>
+</body>
+</html>
