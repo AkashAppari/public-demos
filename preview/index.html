@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<meta name="robots" content="noindex,nofollow">
+<title>Akash Appari — preview</title>
+<style>
+*{box-sizing:border-box}
+:root{--gold:#edc47c;--edge:clamp(24px,6vw,120px);--rule:1px solid #e7bd643a;color:#f5f4f7;background:#0e0904;font:16px/1.5 ui-sans-serif,-apple-system,"Segoe UI",Inter,Arial,sans-serif}
+html{scrollbar-color:#89673d #0e0904;scrollbar-width:thin}
+::-webkit-scrollbar{width:8px}
+::-webkit-scrollbar-track{background:#0e0904}
+::-webkit-scrollbar-thumb{background:#89673d;border-radius:8px}
+body,h1,h2,h3,p{margin:0}
+body{background:radial-gradient(ellipse at 85% 48%,#301b09,transparent 54%) fixed}
+canvas,header{position:fixed;inset:0;width:100%;pointer-events:none}
+canvas{height:100%;mask-image:linear-gradient(90deg,#0002,#0003 40%,black 62%)}
+header,nav,.brand,.actions,.pill,aside,footer,.bar{display:flex;align-items:center}
+header{bottom:auto;z-index:2;justify-content:space-between;padding:20px var(--edge);background:linear-gradient(#0e0904,#0e0904cc 62%,transparent)}
+a{color:inherit;text-decoration:none;pointer-events:auto}
+a:hover,nav a.active{color:var(--gold)}
+a:focus-visible{outline:3px solid var(--gold);outline-offset:5px}
+.brand{font-size:20px;letter-spacing:-.045em;font-weight:600;gap:14px}
+.brand i{width:6px;height:23px;background:linear-gradient(#ffe8ae,#c8913f);transform:skew(-22deg);box-shadow:9px 0 #edc47c,18px 0 #cf9340;margin-right:18px}
+nav,.actions{gap:2.6vw}
+nav a,.pill,small,aside,.bar,footer{font:600 11px/1.5 ui-monospace,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase}
+nav a{padding:15px 0;color:#ddd5cb}
+.pill{min-height:46px;justify-content:center;gap:18px;border-radius:40px;background:#29241ee6;border:1px solid #fff2;padding:0 21px}
+b{font-size:18px;color:var(--gold)}
+main{position:relative;overflow:clip}
+section{position:relative;min-height:100svh;display:grid;align-content:center;padding:108px var(--edge) 80px}
+section>*{width:55vw;max-width:960px}
+small,aside,.bar{color:var(--gold);letter-spacing:.17em}
+small{display:block}
+section>small:before{content:"";display:inline-block;border:2px solid;width:10px;height:10px;border-radius:50%;vertical-align:-2px;margin-right:12px}
+h1,h2{font-weight:400;letter-spacing:-.054em;line-height:1.055;margin:22px 0}
+h1{font-size:clamp(48px,5.55vw,106px)}
+em{color:#f6d89f;font-style:normal}
+h2{font-size:clamp(40px,4.1vw,80px)}
+p{color:#c5bfb8;max-width:52ch;font-size:clamp(16px,1.25vw,21px)}
+#intro p{max-width:46ch;font-size:clamp(17px,1.36vw,23px)}
+.actions{margin-top:36px;gap:14px}
+.primary{background:#faf6ef;color:#17100a;padding-right:7px;min-height:52px}
+.primary:hover{background:#f6d89f;color:black}
+.primary b{border-radius:50%;background:radial-gradient(at 30% 20%,#ffe7ab,#bc802d);color:#241506;width:36px;text-align:center;line-height:36px}
+aside{position:absolute;bottom:32px;left:var(--edge);gap:14px;width:auto}
+aside span{width:90px;height:1px;background:linear-gradient(to right,var(--gold) 16.66%,#ffffff38 0)}
+article{border-top:var(--rule);padding:19px 0}
+article p{font-size:clamp(15px,1.1vw,19px);margin:6px 0 12px;max-width:64ch}
+h3{font-size:clamp(21px,1.8vw,32px);font-weight:500;letter-spacing:-.035em}
+article small{letter-spacing:.08em}
+#work article{max-width:48vw}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0 32px}
+section>p{margin-bottom:24px}
+#lab article{padding:13px 0}
+#lab p{margin-bottom:6px}
+.panel{width:min(820px,75vw);background:#17130ff5;border:1px solid #a9824c88;border-radius:20px;box-shadow:0 30px 90px #0009;justify-self:center;transform-origin:top;padding:0 clamp(22px,4vw,70px) 42px}
+.bar{justify-content:space-between;border-bottom:var(--rule);padding:22px 0;margin-bottom:38px}
+.bar span{letter-spacing:.35em}
+.panel p{margin-bottom:32px}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.links a{display:flex;align-items:center;justify-content:space-between;padding:15px 20px;background:#ffffff08;border:var(--rule);border-radius:10px}
+.links a:first-child{grid-column:1/-1;background:linear-gradient(110deg,#ffe4b0,#d7a456);color:#1c1206;font-size:clamp(18px,2vw,32px)}
+.links a:first-child b{color:inherit}
+.links a:hover{box-shadow:inset 0 0 0 2px white}
+footer{position:absolute;bottom:22px;justify-content:center;width:100%;max-width:none;text-align:center;color:#bbb2a8;text-transform:none;letter-spacing:.04em}
+@media(max-width:900px),(max-aspect-ratio:1/1){
+nav{display:none}
+aside{position:static;margin-top:24px}
+:root{--art:clamp(180px,26svh,240px)}
+header{padding:12px 20px;background:#0e0904f5}
+.brand{font-size:17px}
+.pill{padding:0 14px;gap:10px}
+.primary{padding-right:6px}
+canvas{top:70px;height:var(--art);mask-image:linear-gradient(transparent,black 24%,black 75%,transparent),linear-gradient(90deg,transparent,black 14%,black 90%,transparent);mask-composite:intersect}
+section{padding:calc(70px + var(--art)) 22px 60px;align-content:start}
+section>* ,#work article,.panel{width:100%;max-width:none}
+section{background:linear-gradient(transparent calc(20px + var(--art)),#0e0904 calc(70px + var(--art)),#0e0904 calc(100% - 30px),transparent)}
+h1{font-size:clamp(34px,9.5vw,64px)}
+h2{font-size:36px}
+.actions{margin-top:24px;gap:8px}
+footer{padding:0 20px}
+#contact{padding-bottom:100px}
+}
+@media(max-width:600px){.grid,.links{grid-template-columns:1fr}.actions{flex-wrap:wrap}}
+@media(prefers-reduced-motion:no-preference){
+@keyframes enter{from{opacity:0;transform:translateY(16px)}}
+#intro> :is(h1,small,p,.actions){animation:enter .6s .25s backwards}
+#intro>p{animation-delay:.65s}
+#intro>.actions{animation-delay:.85s}
+}
+@media(prefers-reduced-motion:reduce){section{isolation:isolate}
+@media(min-width:901px) and (aspect-ratio > 1/1){section{padding-top:105px}}}
+html.static-art{section{isolation:isolate}
+section canvas{position:absolute;z-index:-1;width:100%;max-width:none;height:100svh}
+@media(max-width:900px),(max-aspect-ratio:1/1){section canvas{height:var(--art)}}}
+</style>
+<canvas aria-hidden="true"></canvas>
+<header><a class="brand" href="#intro"><i></i>Akash Appari</a>
+<nav><a href="#work">Work</a><a href="#projects">Projects</a><a href="#home">Home</a><a href="#lab">Home lab</a></nav>
+<a class="pill" href="#contact">Contact <b>↘</b></a></header>
+<main>
+<section id="intro">
+<small>Akash Appari</small>
+<h1>I turn everyday<br>problems into<br><em>working AI solutions.</em></h1>
+<p>From the first idea to a working tool: I use AI to build dashboards, scrapers, automations and utilities — built when needed, kept running.</p>
+<div class="actions"><a class="pill primary" href="#work">View work <b>↓</b></a><a class="pill" href="#contact">Get in touch</a></div>
+<aside>01 <span></span> 06</aside>
+</section>
+<section id="work"><small>02 / 06</small><h2>Client &amp; internal work</h2>
+<article><small>Internal · Live</small><h3>E-Rate bid desk</h3><p>An internal tool I built and run for a US gov-IT consultancy: E-Rate opportunities, contracts and filings tracked in one pipeline.</p><small>internal tool · python · live</small></article>
+<article><small>Client · Not live yet</small><h3>Website design</h3><p>A website and lead pipeline for a commercial embroidery shop: quote requests from the site go straight into their CRM.</p><small>client work · static site · FastAPI</small></article>
+</section>
+<section id="projects"><small>03 / 06</small><h2>Personal projects</h2><div class="grid">
+<article><h3>Personal dashboard</h3><p>One page for all the projects: a searchable index with live service probes, a markdown wiki, a link archive, server stats and the living-room lights.</p><small>python stdlib · strict CSP</small></article>
+<article><h3>Agent quota board</h3><p>A macOS menu bar and Touch Bar board (and a Windows tray version) showing what AI coding agents are burning: plan quota, tokens and spend across Claude, DeepSeek, Codex and Antigravity.</p><small>macOS · Touch Bar · Windows</small></article>
+<article><h3>Sudoku</h3><p>An offline-first Sudoku PWA, installable straight onto a phone — built because I was tired of the ads on every other Sudoku site and app.</p><small>PWA · offline</small></article>
+<article><h3>Voice Channel Panel</h3><p>A Vencord plugin that shows who is in my voice channel right now, plus a join/leave log.</p><small>plugin · presence</small></article>
+</div></section>
+<section id="home"><small>04 / 06</small><h2>Home</h2><p>Built for my own house — because the thing I wanted didn't exist.</p><div class="grid">
+<article><h3>Couch TV</h3><p>My own TV home screen plus a phone remote: scenes, a glass clock, “keep watching” across apps, on a debloated Android TV.</p></article>
+<article><h3>Govee Lights</h3><p>CLI, sunrise/sunset schedule, watchdog, local webhook for the H6008 bulbs over cloud or BLE.</p></article>
+<article><h3>Hermes Studio</h3><p>A read-only pixel-art office where every AI agent session appears as a character.</p></article>
+<article><h3>AI Wrapped</h3><p>A Spotify-Wrapped-style recap of AI usage: tokens, providers, projects, streaks and cost.</p></article>
+</div></section>
+<section id="lab"><small>05 / 06</small><h2>Home lab</h2><p>A mini data centre in the house — three tiers: the server, the house, and the plumbing.</p>
+<article><small>Tier 01 · The server</small><p><strong>Compute</strong> — Two small always-on machines. This one hosts Hermes — separate work and personal profiles, persistent memory, skills, scheduled jobs and approval gates.</p><p><strong>Local AI</strong> — Speech-to-text and small language and vision models run locally on the second machine — nothing leaves the house.</p></article>
+<article><small>Tier 02 · The house</small><p><strong>Home automation &amp; security</strong> — Lights, schedules and security on the local network, driven from the server — no vendor hub in the middle.</p></article>
+<article><small>Tier 03 · The plumbing</small><p><strong>Infrastructure</strong> — Network at the edge, battery-backed power, nightly off-site backups, monitoring and alerts to my phone.</p></article>
+</section>
+<section id="contact"><div class="panel"><div class="bar">06 / Contact <span aria-hidden="true">● ● ●</span></div>
+<h2>Have something that should run itself?</h2><p>Whether you're hiring, looking for a collaborator, or just want to talk shop — email is fastest.</p>
+<div class="links"><a href="mailto:hello@akashappari.com">hello@akashappari.com <b>↗</b></a><a href="https://github.com/AkashAppari">GitHub <b>↗</b></a><a href="https://linkedin.com/in/akashappari">LinkedIn <b>↗</b></a></div></div>
+<footer>© 2026 Akash Appari · Local-first · No cookies · No tracking</footer></section>
+</main>
+<script>
+const canvas=document.querySelector('canvas'), ctx=canvas.getContext('2d')
+const sections=[...document.querySelectorAll('section')], panel=document.querySelector('.panel')
+const animate=new URLSearchParams(location.search).get('motion')!=='off' && typeof requestAnimationFrame==='function'
+const portrait=matchMedia('(max-width:900px),(max-aspect-ratio:1/1)')
+const {sin,cos,PI,random,min,max}=Math
+const fibres=Array.from({length:300},(_,i)=>{
+  const depth=random(), band=i%7-3
+  return {phase:random()*2*PI,depth,angle:random()<.55?band/3+random()*.09:random()*2-1,
+    length:random(),speed:.35+random()*.5}
+})
+const clamp=x=>min(1,max(0,x))
+function ease(x){x=clamp(x);return x*x*(3-2*x)}
+let w,h,unit,cx,anchors,goal=0,s=0,last=0,start,scrollTimer,frame,visible=true
+const stills=sections.map((_,i)=>i?canvas.cloneNode():canvas)
+function measure(){
+  w=canvas.clientWidth;h=canvas.clientHeight
+  const d=min(devicePixelRatio,1.6)
+  canvas.width=w*d;canvas.height=h*d
+  if(ctx)ctx.setTransform(d,0,0,d,0,0)
+  unit=min(w*(portrait.matches?.32:.155),h*.33)
+  cx=w*(portrait.matches?.5:.805)
+  anchors=sections.map(el=>el.offsetTop)
+  locate()
+  if(!ctx)return
+  if(animate)return paintCurrent()
+  stills.forEach((el,i)=>{
+    if(i){el.width=canvas.width;el.height=canvas.height}
+    const context=el.getContext('2d')
+    context.setTransform(d,0,0,d,0,0)
+    draw(0,1,context,i)
+  })
+}
+function locate(){
+  let i=0
+  while(i<5 && scrollY>=anchors[i+1])i++
+  const end=anchors[i+1]??anchors[i]
+  goal=i+ease(1-(end-scrollY)/innerHeight*1.55+.22)*(i<5)
+  document.querySelectorAll('nav a').forEach((a,j)=>a.classList.toggle('active',Math.round(goal)===j+1))
+}
+function spark(ctx,x,y,r,alpha){
+  const glow=ctx.createRadialGradient(x,y,0,x,y,r)
+  glow.addColorStop(0,'#ffefc5');glow.addColorStop(.18,'#ffbc53aa');glow.addColorStop(1,'#f78c1400')
+  ctx.globalAlpha=alpha;ctx.fillStyle=glow;ctx.fillRect(x-r,y-r,2*r,2*r)
+}
+// Each sample keeps its strand identity through every change of shape.
+function draw(time,growth,ctx,s){
+  ctx.clearRect(0,0,w,h)
+  ctx.globalCompositeOperation='lighter'
+  const mobile=portrait.matches, mid=h*.54, k=Math.floor(s), mix=ease(s-k)
+  const center=cx+(w*.5-cx)*ease(s-4)
+  spark(ctx,center,mid,unit*2.4,.14)
+  if(s<1)for(let i=0;i<30;i++){
+    const {depth,phase,length}=fibres[i]
+    spark(ctx,w*(.48+.55*length+.04*sin(time*.25+phase)),h*(depth+.05*cos(time*.3+phase)),5+phase**2*1.8,.12*(1-s)*growth)
+  }
+  for(let i=0;i<fibres.length*growth;i++){
+    const {angle:a,phase:p,depth:z,length:l,speed}=fibres[i]
+    const t=time*speed+p, end=growth*(1-.07*(1-l)*(1-max(0,1-Math.abs(s-2))))
+    const bead=i%3===0
+    let x,y
+    function point(mode,u){
+      const wave=sin(6*u-t), v=u*2-1, theta=u*2*PI+p
+      switch(mode){
+        case 0:{
+          const q=u*(mobile?.82:.445+.046*l)
+          x=w*((mobile?.86:1.025)-q)
+          y=mid+h*(u*u*(a*.62+.15)+u*(.12*a-.21)+.092*u*wave+.13*sin(u*4)*u)
+          break
+        }
+        case 1:{
+          const f=max(0,(u-.24)/.76)
+          x=w*1.04-u*(mobile?w:unit*2.85)+unit*f*f*.56
+          y=mid+unit*(f*f*(a*1.72+.5)+.12*f*wave+.06*sin(4*u-time))
+          break
+        }
+        case 2:{
+          const r=unit*(.84+.16*sin(3*theta+t)+.14*a+.05*cos(theta+p))
+          x=cx+r*cos(theta);y=mid+r*sin(theta);break
+        }
+        case 3:{
+          const ph=p+time*.24
+          x=cx+unit*(cos(ph)*(1-u)+cos(ph+2.82)*u+.25*v)
+          y=mid+unit*(1.36*v+.19*sin(ph+3*u));break
+        }
+        case 4:
+          x=cx+unit*(v*1.29+.14*l+.09)
+          y=mid+unit*((i%3-1)*.7+.115*a+.09*wave+.2*sin(4*u-time*.48));break
+        default:{
+          const radius=(.24+u*(.84+l*.4))*min(w*.48,h*.57)
+          x=w*.5+radius*cos(p+.18*u+time*.08)
+          y=h*.37+radius*.68*sin(p+.18*u+time*.08)
+        }
+      }
+    }
+    ctx.beginPath()
+    const count=mobile?42:72
+    for(let j=0;j<=count;j++){
+      const u=j/count*end
+      point(k,u)
+      if(mix){
+        const ox=x,oy=y
+        point(k+1,u)
+        x=ox+(x-ox)*mix;y=oy+(y-oy)*mix
+      }
+      ctx.lineTo(x,y)
+    }
+    ctx.strokeStyle=z>.76?'#ffde9e':z>.28?'#efa441':'#b96a28'
+    ctx.lineWidth=.35+z*.75
+    ctx.globalAlpha=(.12+.52*z*z)*(mobile?.68:1)
+    ctx.stroke()
+    if(i%6===0){
+      ctx.lineWidth=7;ctx.globalAlpha=.035;ctx.stroke()
+    }
+    if(bead||k===0 && i%2===0) spark(ctx,x,y,2+z*z*10,.25+.48*z+.15*sin(t*3))
+  }
+}
+function paint(scene,time,growth=1){
+  const progress=ease((scene-4.1)/.9)
+  if(!portrait.matches){
+    panel.style.transform='perspective(1400px) translateY('+((1-progress)*33)+'vh) rotateX('+((1-progress)*48)+'deg)'
+    panel.style.opacity=progress
+  }else panel.removeAttribute('style')
+  draw(time,growth,ctx,scene)
+}
+function paintCurrent(){
+  s=goal
+  paint(s,last/1000)
+}
+function onScroll(){
+  locate()
+  if(!ctx || !animate || scrollTimer)return
+  // Let active frames ease toward the goal, with a fallback for suspended frames.
+  const previous=last
+  scrollTimer=setTimeout(()=>{
+    scrollTimer=0
+    if(last===previous)paintCurrent()
+  },50)
+}
+function tick(now){
+  start??=now
+  const dt=now-last
+  if(dt>=1000/45){
+    s=goal+(s-goal)*Math.exp(-dt/150)
+    if(Math.abs(s-goal)<.001)s=goal
+    last=now
+    paint(s,now/1000,scrollY?1:1-Math.pow(1-clamp((now-start)/2100),3))
+  }
+  frame=requestAnimationFrame(tick)
+}
+// Hidden tabs can defer both scroll and resize events until the next frame.
+let hiddenTimer
+function resume(){
+  clearInterval(hiddenTimer)
+  if(frame!==undefined)cancelAnimationFrame(frame)
+  panel.removeAttribute('style')
+  measure()
+  if(ctx && document.hidden && animate){
+    let y=scrollY
+    hiddenTimer=setInterval(()=>{
+      if(w!==canvas.clientWidth || h!==canvas.clientHeight)measure()
+      else if(y!==scrollY){locate();paintCurrent()}
+      y=scrollY
+    },250)
+  }
+  if(ctx && visible && !document.hidden && animate)frame=requestAnimationFrame(tick)
+}
+if(!animate){
+  document.documentElement.classList.add('static-art')
+  stills.forEach((el,i)=>sections[i].append(el))
+}
+if(animate && typeof IntersectionObserver==='function')new IntersectionObserver(([entry])=>{
+  if(visible===entry.isIntersecting)return
+  visible=entry.isIntersecting
+  resume()
+}).observe(canvas)
+addEventListener('resize',measure)
+addEventListener('scroll',onScroll,{passive:true})
+if(animate)document.addEventListener('visibilitychange',resume)
+resume()
+</script>
+</html>
